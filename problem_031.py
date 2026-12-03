@@ -9,3 +9,13 @@
 #       1×£1 + 1×50p + 2×20p + 1×5p + 1×2p + 3×1p
 
 #   How many different ways can £2 be made using any number of coins?
+
+
+# Stores all the possible pence and pound values
+currency = [200, 100, 50, 20, 10, 5, 2, 1]
+
+# Stores a constant value of the desired currency, can be adjusted
+goal = 200
+
+# Stores the found number of possible combinations
+possibilties = 0
