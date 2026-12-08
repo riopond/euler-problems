@@ -12,12 +12,10 @@
 
 
 # Stores all the possible pence and pound values
-#currency = [1, 2, 5, 10, 20, 50, 100, 200]
-currency = [1, 2, 5]
+currency = [1, 2, 5, 10, 20, 50, 100, 200]
 
 # Stores a constant value of the desired currency, can be adjusted
-#goal = 200
-goal = 5 ## TEMP TEMP TEMP
+goal = 200
 
 # Store the amount of possibilities per coin value
 possibilities = []
@@ -38,9 +36,7 @@ for row in range(0, len(currency)):
         elif col < currency[row]:
             row_curr.insert(col, possibilities[row][col])
         else:
-            print(f"goal coins: {col}")
-            value = possibilities[row][col] + row_curr[col-currency[row-1]]
-            print(value)
+            value = possibilities[row][col] + row_curr[col-currency[row]]
             row_curr.insert(col, value)
 
     possibilities.insert(row+1, row_curr)
