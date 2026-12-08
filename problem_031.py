@@ -19,28 +19,28 @@ currency = [1, 2, 5]
 #goal = 200
 goal = 5 ## TEMP TEMP TEMP
 
-# Stores the found number of possible combinations
-possibilties = 0
-
 # Store the amount of possibilities per coin value
 possibilities = []
 possibilities.insert(0, ([0] * (goal+1)))
 possibilities[0][0] = 1
 
-possibilities.insert(1, ([1] * (goal+1)))
-
 # We are using a Dynamic Programming method.
 # Formula: 
 # table[row][col] = table[row-1][col] + table[row][col-currency[row-1]]
 for row in range(0, len(currency)):
+    if currency[row] == 1:
+        possibilities.insert(row+1, ([1] * (goal+1)))
+        continue
     row_curr = []
     for col in range(0, goal+1):
         if col == 0:
             row_curr.insert(0, 1)
-        elif col < currency[row] or row == 0:
-            row_curr.insert(col, 1)
+        elif col < currency[row]:
+            row_curr.insert(col, possibilities[row][col])
         else:
+            print(f"goal coins: {col}")
             value = possibilities[row][col] + row_curr[col-currency[row-1]]
+            print(value)
             row_curr.insert(col, value)
 
     possibilities.insert(row+1, row_curr)
