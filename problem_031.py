@@ -17,7 +17,8 @@ currency = [1, 2, 5, 10, 20, 50, 100, 200]
 # Stores a constant value of the desired currency, can be adjusted
 goal = 200
 
-# Store the amount of possibilities per coin value
+# Store the amount of combinations per each coin value
+# Start with the known value of 0 coins
 possibilities = []
 possibilities.insert(0, ([0] * (goal+1)))
 possibilities[0][0] = 1
@@ -26,11 +27,15 @@ possibilities[0][0] = 1
 # Formula: 
 # table[row][col] = table[row-1][col] + table[row][col-currency[row-1]]
 for row in range(0, len(currency)):
+    # Check for the 1 pence coin value
     if currency[row] == 1:
         possibilities.insert(row+1, ([1] * (goal+1)))
         continue
+    # Temporary list to hold the current row
     row_curr = []
+    # Run through every total coin value up to the desired amount
     for col in range(0, goal+1):
+        # When there is no necessary value, there is only 1 outcome
         if col == 0:
             row_curr.insert(0, 1)
         elif col < currency[row]:
@@ -41,4 +46,6 @@ for row in range(0, len(currency)):
 
     possibilities.insert(row+1, row_curr)
 
-print(possibilities)
+# Output the result to the user
+print(f"The total number of unique combinations for {goal} pence is: ")
+print(f"{possibilities[len(possibilities)-1][200]}")
