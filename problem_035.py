@@ -8,18 +8,32 @@
 #   How many circular primes are there below one million?
 
 
+from analyser import primeFinder
 from analyser import sieve_of_eratosthenes
 
 # Stores the number of circular primes found.
-# We are already given 13 under 100.
-circular = 13
+circular = 0
 
 # Create a variable that can be edited to the user's needs
 limit = 1_000_000
 
 prime_list = sieve_of_eratosthenes(limit)
 
-for i in prime_list:
-    num_digits = len(str(i))
-    
-    
+# Loop through every known prime under the desired limit.
+for prime in prime_list:
+    # If the prime is not circular, Boolean will be marked False
+    is_prime = True
+    current_prime = str(prime)
+    num_digits = len(current_prime)
+    if num_digits > 1:
+        for i in range(num_digits):
+            current_prime = current_prime[1:num_digits] + current_prime[0]
+            if not primeFinder(int(current_prime)):
+                is_prime = False
+                continue
+
+    if is_prime:
+        circular += 1
+
+# Output result to the user
+print(f"There are {circular} circular primes under {limit}.")
