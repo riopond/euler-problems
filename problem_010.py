@@ -24,6 +24,7 @@ def sieve_of_eratosthenes(limit):
 limit = 2_000_000
 
 prime_list = sieve_of_eratosthenes(limit)
+print(prime_list)
 
 # Print the output to the user.
 print(f"The sum of all primes under {limit} is:")
