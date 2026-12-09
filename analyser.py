@@ -92,3 +92,16 @@ def sumDivisorFinder(number, proper):
         sum -= number
 
     return int(sum)
+
+def sieve_of_eratosthenes(limit):
+    # Initialise a list that stores all numbers under limit as a Boolean
+    num_list = [True for i in range(limit)]
+    num_list[0] = False
+    num_list[1] = False
+
+    for current in range(2, math.floor(math.sqrt(limit)) + 1):
+        if primeFinder(num_list[current]):
+            for multiple in range(pow(current, 2), limit, current):
+                num_list[multiple] = False
+
+    return [prime for prime in range(limit) if num_list[prime] is True]
