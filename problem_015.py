@@ -6,3 +6,30 @@
 #   How many such routes are there through a 20x20 grid?
 
 
+# The size of the grid
+x = 20
+y = 20
+
+# Store the number of possible paths to get to each vertice
+# All vertices at y = 0 has one path to it; no path  from above
+possibilities = []
+possibilities.insert(1, ([1] * (x)))
+
+# We are using a Dynamic Programming method.
+# Formula: 
+# table[row][col] = table[row-1][col] + table[row][col-1]
+for row in range(1, y):
+    # Temporary list to hold the current row
+    row_curr = []
+    # Run through every total grid vertice
+    for col in range(0, x):
+        # Each edge vertice only has one path
+        if col == 0:
+            row_curr.insert(0, 1)
+        else:
+            value = possibilities[row-1][col] + row_curr[col-1]
+            row_curr.insert(col, value)
+
+    possibilities.insert(row, row_curr)
+
+print(possibilities)
