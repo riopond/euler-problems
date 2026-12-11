@@ -33,4 +33,6 @@ for row in range(1, y+1):
 
     possibilities.insert(row, row_curr)
 
-print(possibilities)
+# Output the result to the user.
+print(f"In a {x}x{x} grid, the number of unique paths is:")
+print(possibilities[x][y])
