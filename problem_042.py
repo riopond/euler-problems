@@ -53,3 +53,13 @@ while True:
 
     triangle_nums.insert((n-1), t_n)
     n += 1
+
+# Integer to store the result of this problem
+total = 0
+
+for word in data_int:
+    if word in triangle_nums:
+        total += 1
+
+#Output the result to the user
+print(f"From the data provided, there are {total} triangle words.")
