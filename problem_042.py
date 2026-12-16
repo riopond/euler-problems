@@ -27,6 +27,9 @@ letters = {'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5, 'F': 6, 'G': 7,
             'O': 15, 'P': 16, 'Q': 17, 'R': 18, 'S': 19, 'T': 20, 
             'U': 21, 'V': 22, 'W': 23, 'X': 24, 'Y': 25, 'Z': 26}
 
+# Store the numerical value of each word
+# Also helps calculate the maximum value to know what range of triangle
+# numbers to check for
 data_int = []
 
 for word in range(0, len(data)):
@@ -48,6 +51,8 @@ n = 1
 while True:
     t_n = int((1/2)*(n*(n+1)))
 
+    # Loop will end here if conditions are met
+    # At end of loop, all necessary triangle numbers are found
     if t_n > greatest:
         break
 
