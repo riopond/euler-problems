@@ -38,3 +38,18 @@ for word in range(0, len(data)):
 
 # Store the greatest word value from the dataset
 greatest = max(data_int)
+
+# Calculate all relevant triangle numbers and store them in the list
+# Prevents repetitive calculation
+triangle_nums = []
+
+n = 1
+
+while True:
+    t_n = int((1/2)*(n*(n+1)))
+
+    if t_n > greatest:
+        break
+
+    triangle_nums.insert((n-1), t_n)
+    n += 1
