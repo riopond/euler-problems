@@ -8,7 +8,8 @@
 #   value. For example, the word value for SKY is
 #           19 + 11 + 25 = 55 = t_10. 
 #
-#   If the word value is a triangle number then we shall call the word a triangle word.
+#   If the word value is a triangle number then we shall call the word 
+#   a triangle word.
 
 #   Using words.txt, a 16K text file containing nearly two-thousand 
 #   common English words, how many are triangle words?
@@ -25,3 +26,15 @@ letters = {'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5, 'F': 6, 'G': 7,
             'H': 8, 'I': 9, 'J': 10, 'K': 11, 'L': 12, 'M': 13, 'N': 14,
             'O': 15, 'P': 16, 'Q': 17, 'R': 18, 'S': 19, 'T': 20, 
             'U': 21, 'V': 22, 'W': 23, 'X': 24, 'Y': 25, 'Z': 26}
+
+data_int = []
+
+for word in range(0, len(data)):
+    word_len = 0
+    for char in data[word]:
+        word_len += letters.get(char)
+
+    data_int.insert(word, word_len)
+
+# Store the greatest word value from the dataset
+greatest = max(data_int)
