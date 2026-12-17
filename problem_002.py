@@ -8,6 +8,28 @@
 #   do not exceed four million, find the sum of the even-valued terms.
 
 
+# Prompt the user to either keep default problem settings OR
+# create their own limit
+print("In Problem 2, we find the sum of even-valued terms in the Fibonacci" \
+" sequence whose values do not exceed four million (4,000,000).")
+print("Would you like to solve for four million or input your own variable?")
+change = input("Enter y (keep default) or n (change). ")
+
+while True:
+    if change == 'y':
+        print("The limit will remain 4,000,000.\n")
+        limit = 4_000_000
+        break
+    elif change == 'n':
+        try:
+            limit = int(input("Please insert the new variable. "))
+            print(f"The program will solve for all terms below {limit}\n")
+            break
+        except ValueError:
+            print("Please input a proper integer value.")
+    else:
+        change = input("Please enter y or n. ")
+
 # Create initial integer values to store Fibonacci values
 fibOne = 1
 fibTwo = 2
@@ -16,7 +38,7 @@ fibTwo = 2
 evenSum = 0
 
 # Initiate a loop that continues until either term exceeds 4,000,000
-while fibOne <= 4_000_000 and fibTwo <= 4_000_000:
+while fibOne <= limit and fibTwo <= limit:
     # Add even terms to the total
     if (fibTwo % 2) == 0:
         evenSum += fibTwo
@@ -27,5 +49,5 @@ while fibOne <= 4_000_000 and fibTwo <= 4_000_000:
     fibTwo = addFib
 
 # Output the result to the user
-print("The resulting sum of even values is: ")
+print(f"The resulting sum of even values not exceeding {limit} is: ")
 print(evenSum)
