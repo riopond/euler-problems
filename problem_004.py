@@ -28,5 +28,7 @@ for one in reversed(range(100, 1000)):
 palindromes.sort()
 
 # Output the result to the user
+print("In this problem, we find the largest palindrome of the product of two" \
+" 3- digit numbers.")
 print(f"The greatest product found is: ")
 print(palindromes[-1])
