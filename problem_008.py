@@ -55,4 +55,6 @@ while len(digits) >= 13:
     digits.pop(0)
 
 # Print the result to the user
-print(f"The greatest product of thirteen adjacent digits is: {greatest}")
+print("In program 8, thirteen adjacent digits in a provided 1000-digit " \
+"number with the greatest product are found.")
+print(f"The greatest product of these adjacent digits is: {greatest}")
