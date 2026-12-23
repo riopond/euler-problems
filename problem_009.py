@@ -13,8 +13,28 @@
 
 import math
 
-# Adjustable goal sum for users to choose their own value
-goal_sum = 1000
+
+# Prompt the user to either keep default problem settings OR
+# create their own limit
+print("In Problem 9, we solve for the Pythagorean triplet for which: \n" \
+"a + b + c = 1000.")
+print("Would you like to solve for 1000 or input your own variable?")
+change = input("Enter y (keep default) or n (change). ")
+
+while True:
+    if change == 'y':
+        print("The limit will remain 1000.\n")
+        goal_sum = 1_000
+        break
+    elif change == 'n':
+        try:
+            goal_sum = int(input("Please insert the new variable. "))
+            print(f"The program will solve for the sum of {goal_sum}\n")
+            break
+        except ValueError:
+            print("Please input a proper integer value.")
+    else:
+        change = input("Please enter y or n. ")
 
 # Loop through every possible combination of Pythagorean triplets
 for a in range(1, goal_sum):
@@ -24,7 +44,7 @@ for a in range(1, goal_sum):
 
         if (a+b+c) == goal_sum:
             # Result found, print to the user
-            print(f"The three values are: {a} {b} {c}")
-            print(f"The product is: {a*b*c}")
+            print(f"The three values are: {a} {b} {int(c)}")
+            print(f"The product is: {int(a*b*c)}")
         elif (a+b+c) > goal_sum:
             break

@@ -7,8 +7,27 @@
 
 from analyser import primeFinder
 
-# Setting up this integer gives the user freedom to alter the problem
-requested_prime = 10001
+
+# Prompt the user to either keep default problem settings OR
+# create their own limit
+print("In Problem 7, we are searching for the 10,001st prime number.")
+print("Would you like to solve for the default or input your own variable?")
+change = input("Enter y (keep default) or n (change). ")
+
+while True:
+    if change == 'y':
+        print("The program will search for the 10,001st prime.\n")
+        requested_prime = 10_001
+        break
+    elif change == 'n':
+        try:
+            requested_prime = int(input("Please insert the new variable. "))
+            print(f"The program will solve for prime # {requested_prime}\n")
+            break
+        except ValueError:
+            print("Please input a proper integer value.")
+    else:
+        change = input("Please enter y or n. ")
 
 # List that will store all found prime values up to requested
 prime_numbers = []

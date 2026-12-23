@@ -10,9 +10,27 @@
 #   one hundred natural numbers and the square of the sum. 
 
 
-# Creating a problem range variable gives the user the freedom to
-# alter the program to their needs.
-problem_range = 100
+# Prompt the user to either keep default problem settings OR
+# create their own limit
+print("In Problem 6, we find the difference between the sum of the squares " \
+"of the first 100 natural numbers and the square of the sum.")
+print("Would you like to solve for the first 100 or input your own variable?")
+change = input("Enter y (keep default) or n (change). ")
+
+while True:
+    if change == 'y':
+        print("The range will remain the first 100.\n")
+        problem_range = 100
+        break
+    elif change == 'n':
+        try:
+            problem_range = int(input("Please insert the new variable. "))
+            print(f"The program will solve for the first {problem_range}\n")
+            break
+        except ValueError:
+            print("Please input a proper integer value.")
+    else:
+        change = input("Please enter y or n. ")
 
 square_of_sum = 0
 sum_of_squares = 0
