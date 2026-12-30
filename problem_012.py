@@ -20,11 +20,33 @@
 #   hundred divisors?
 
 
-import analyser
 from analyser import numDivisorFinder
 
 # Change this int depending on how many divisors are desired
 target = 500
+
+# Prompt the user to either keep default problem settings OR
+# create their own limit
+print("In Problem 12, the value of the first triangle number to have over " \
+"500 divisors is found.")
+print("Would you like to solve for the default # of divisors or input" \
+      " your own amount?")
+change = input("Enter y (keep default) or n (change). ")
+
+while True:
+    if change == 'y':
+        print("The number of divisors will remain 500.\n")
+        target = 500
+        break
+    elif change == 'n':
+        try:
+            target = int(input("Please insert the new variable. "))
+            print(f"The program will find the largest P.F. of {target}\n")
+            break
+        except ValueError:
+            print("Please input a proper integer value.")
+    else:
+        change = input("Please enter y or n. ")
 
 divisors = 1
 

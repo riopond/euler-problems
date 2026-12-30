@@ -75,8 +75,29 @@ grid = [[8, 2, 22, 97, 38, 15, 0, 40, 0, 75, 4, 5, 7, 78, 52, 12, 50, 77, 91,
 # Intialise a variable to hold the solution
 max_product = 0
 
-# The user can freely choose how many adjacent factors to use.
-factors = 4
+# Prompt the user to either keep default problem settings OR
+# create their own limit
+print("In Problem 11, we are given a 20x20 grid of numbers.")
+print("The goal is to find the greatest product of adjacent numbers in the." \
+"same direction.")
+print("Would you like to solve for the default value of four factors checked" \
+      " or input your own variable?")
+change = input("Enter y (keep default) or n (change). ")
+
+while True:
+    if change == 'y':
+        print("The program will solve for 4 factors.\n")
+        factors = 4
+        break
+    elif change == 'n':
+        try:
+            factors = int(input("Please insert the new variable. "))
+            print(f"The program will solve for {factors} factors.\n")
+            break
+        except ValueError:
+            print("Please input a proper integer value.")
+    else:
+        change = input("Please enter y or n. ")
 
 for row in range(len(grid)):
     for column in range(len(grid[row])):
