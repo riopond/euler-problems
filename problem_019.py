@@ -43,5 +43,6 @@ for year in range(1, 101):
             day -= 7
 
 # Output the result to the user
-print("From 1901-2000, there are this many Sundays on the first of the month:")
+print("In Problem 19, we calculate the number of Sundays on the first of the " \
+"month from 1901-2000. \nThere are this many found:")
 print(sundays)
