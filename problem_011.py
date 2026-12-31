@@ -78,7 +78,7 @@ max_product = 0
 # Prompt the user to either keep default problem settings OR
 # create their own limit
 print("In Problem 11, we are given a 20x20 grid of numbers.")
-print("The goal is to find the greatest product of adjacent numbers in the." \
+print("The goal is to find the greatest product of adjacent numbers in the " \
 "same direction.")
 print("Would you like to solve for the default value of four factors checked" \
       " or input your own variable?")
