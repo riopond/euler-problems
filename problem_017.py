@@ -13,9 +13,31 @@
 #   with British usage.
 
 
-# Customisable integer to store the desired max number.
-# Cannot go beyond 1000.
-maximum = 1000
+# Prompt the user to either keep default problem settings OR
+# create their own limit
+print("In Problem 17, all numbers from 1 to 1000 inclusive are written out" \
+" in words, and the letters used are counted (excluding spaces and hyphens).")
+print("Would you like 1000 to be the limit or enter a new value?")
+change = input("Enter y (keep default) or n (change). ")
+
+while True:
+    if change == 'y':
+        print("The maximum will remain 1000.\n")
+        maximum = 1000
+        break
+    elif change == 'n':
+        try:
+            maximum = int(input("Please insert the new variable (<= 1000). "))
+            if maximum <= 1000:
+                print(f"The program will solve for a maximum of {maximum}.\n")
+                break
+            else:
+                print("Please enter a integer less than or equal to 1000.")
+        except ValueError:
+            print("Please input a proper integer value.")
+    else:
+        change = input("Please enter y or n. ")
+
 
 num_words = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five',
                   6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten',
